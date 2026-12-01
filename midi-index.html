@@ -1,0 +1,21 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Bibliothèque MIDI</title>
+<h1>Bibliothèque MIDI</h1>
+<ul id="pianopop-midi-files">
+{% assign files = site.static_files | sort_natural: 'name' %}
+{% for file in files %}
+  {% assign root_path = '/' | append: file.name %}
+  {% assign extension = file.extname | downcase %}
+  {% if file.path == root_path %}
+    {% if extension == '.mid' or extension == '.midi' %}
+      <li data-midi-file="{{ file.name | escape }}"><a href="{{ file.path | uri_escape | relative_url | escape }}">{{ file.name | escape }}</a></li>
+    {% endif %}
+  {% endif %}
+{% endfor %}
+</ul>
+</html>
